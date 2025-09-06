@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Consultanță financiară – Maria | Ședințe de consultanță gratuite</title>
+  <meta name="description" content="Planificare financiară clară și pe înțeles. Credite, asigurări, economisire & investiții. Ședințe de consultanță gratuite. Programează o discuție!" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <style>
+    :root {
+      --bg: #1e202c; --card: #31323e; --muted: #bfc0d1; --text: #ffffff;
+      --accent: #60519b; --accent-2: #bfc0d1; --ring: rgba(96,81,155,.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial; color: var(--text);
+      background: radial-gradient(1200px 600px at 85% -10%, rgba(96,81,155,.16), transparent), radial-gradient(800px 400px at -10% 10%, rgba(49,50,62,.18), transparent), #1e202c; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; backdrop-filter: blur(10px); background: rgba(30,32,44,.75); border-bottom: 1px solid rgba(191,192,209,.12); z-index: 40; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand-badge { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #60519b, #7867c6); display: grid; place-items: center; font-weight: 800; color: #fff; }
+    .menu { display: flex; gap: 18px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(196,181,211,.2); background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); color: var(--text); cursor: pointer; }
+    .btn:hover { border-color: rgba(196,181,211,.35); }
+    .btn-primary { background: linear-gradient(90deg, var(--accent), #7867c6); color: #fff; border: none; font-weight: 700; box-shadow: 0 6px 20px rgba(96,81,155,.35); animation: ctaPulse 2.2s ease-in-out infinite; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(96,81,155,.45); filter: none; animation: none; }
+    section { padding: 56px 0; border-top: 1px solid rgba(196,181,211,.12); }
+    h1, h2, h3, h4 { color: #fff; }
+    h1 { font-size: 2.8rem; opacity:0; animation: fadeInDown 1.2s ease forwards; }
+    .hero p { font-size: 1.4rem; opacity:0; animation: fadeInUp 1.4s ease forwards; animation-delay:.4s; }
+    .muted { color: var(--muted); }
+    .grid-3 { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+    .card { background: linear-gradient(180deg, rgba(191,192,209,.06), rgba(191,192,209,.02)); border: 1px solid rgba(191,192,209,.18); border-radius: 20px; padding: 20px; }
+    .services-grid { display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); }
+    .service-card { cursor: pointer; transition: transform .2s; }
+    .service-card:hover { transform: translateY(-3px) scale(1.02); border-color: var(--accent); background: rgba(96,81,155,.08); }
+
+    @keyframes fadeInDown { from { opacity:0; transform: translateY(-30px);} to {opacity:1; transform: translateY(0);} }
+    @keyframes fadeInUp { from { opacity:0; transform: translateY(30px);} to {opacity:1; transform: translateY(0);} }
+    @keyframes ctaPulse { 0%, 100% { transform: translateY(0); box-shadow: 0 6px 20px rgba(96,81,155,.35);} 50% { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(96,81,155,.55);} }
+    @media (prefers-reduced-motion: reduce) { .btn-primary { animation: none !important; } }
+
+    /* Slider testimoniale */
+    .slider { position: relative; overflow: hidden; margin-top: 20px; }
+    .slides { display: flex; transition: transform .5s ease; }
+    .slide { min-width: 100%; padding: 20px 40px; }
+    .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); border: none; padding: 10px 14px; border-radius: 12px; cursor: pointer; background: rgba(96,81,155,.35); color: #fff; backdrop-filter: blur(4px); z-index:5; }
+    .slider-btn:hover { background: rgba(96,81,155,.55); }
+    .slider-btn.prev { left: 0; }
+    .slider-btn.next { right: 0; }
+    .dots { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+    .dots button { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(191,192,209,.7); background: transparent; cursor: pointer; }
+    .dots button.active { background: var(--accent); border-color: var(--accent); }
+
+    /* Tabs Programare: Formular / Calendar */
+    .tabbar { display:flex; gap:10px; margin:14px 0; }
+    .tabbar .tab { padding:10px 14px; border-radius:10px; border:1px solid rgba(191,192,209,.2); cursor:pointer; background:rgba(255,255,255,.04); }
+    .tab.active { background: linear-gradient(90deg, var(--accent), #7867c6); color:#fff; border:none; }
+    .calendar-embed, .form-embed { display:none; }
+    .calendar-embed.active, .form-embed.active { display:block; }
+
+    /* WhatsApp floating button */
+    .whatsapp-float { position: fixed; right: 18px; bottom: 18px; background:#25D366; color:#fff; border-radius:999px; padding:12px 16px; font-weight:700; box-shadow: 0 10px 26px rgba(0,0,0,.3); z-index:60; }
+    .whatsapp-float:hover { filter: brightness(1.1); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge">MR</div>
+        <div>Maria Finanțe<span style="opacity:.6"> · OVB</span></div>
+      </div>
+      <nav class="menu">
+        <a href="#despre">Despre</a>
+        <a href="#servicii">Servicii</a>
+        <a href="#proces">Proces</a>
+        <a href="#consultanta">Consultanță OVB</a>
+        <a href="#testimoniale">Testimoniale</a>
+        <a href="#confidentialitate">Politica de confidențialitate</a>
+        <a href="#programare" class="btn btn-primary">Programare gratuită</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>Planul tău financiar, clar și pe înțeles.<br/><span style="color:var(--accent)">Ședințe de consultanță gratuite.</span></h1>
+        <p class="muted">Te ajut să găsești cele mai bune soluții de pe piață pentru credite, asigurări, economisire și investiții. Totul simplu, rapid și adaptat obiectivelor tale.</p>
+        <div style="margin-top:20px">
+          <a class="btn btn-primary" href="#programare">Programează o consultanță gratuită</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Despre -->
+    <section id="despre">
+      <div class="container">
+        <h2>Despre consultanța financiară</h2>
+        <p class="muted">Rolul meu ca și consultant OVB este să analizez situația ta financiară și să îți aduc cele mai bune opțiuni pentru atingerea obiectivelor tale. Colaborez cu aproape toate băncile din România și îți ofer soluții personalizate, actualizate și transparente. Toate demersurile le facem noi (OVB), iar tu câștigi timp, energie și liniște.</p>
+        <p class="muted"><strong>Suntem alături de tine pe tot parcursul atingerii obiectivului tău financiar și după, pentru a ne asigura că planul funcționează pe termen lung.</strong></p>
+      </div>
+    </section>
+
+    <!-- Servicii -->
+    <section id="servicii">
+      <div class="container">
+        <h2>Serviciile mele</h2>
+        <p class="muted">Alege unul sau mai multe servicii pentru a începe colaborarea (ședințele de consultanță sunt gratuite):</p>
+        <div class="services-grid" style="margin-top:14px">
+          <div class="card service-card"><h3>Asigurări</h3><p class="muted">Protecția familiei, sănătate, viață, locuință, CASCO.</p></div>
+          <div class="card service-card"><h3>Credite</h3><p class="muted">Ipotecar, nevoi personale, refinanțare. Analiză și dosar complet.</p></div>
+          <div class="card service-card"><h3>Investiții</h3><p class="muted">Planuri adaptate profilului de risc: fonduri mutuale, planuri de acumulare.</p></div>
+          <div class="card service-card"><h3>Conturi de economisire</h3><p class="muted">Construiește un fond de urgență sau economisește pentru proiectele tale.</p></div>
+        </div>
+        <div style="margin-top:20px"><a href="#programare" class="btn btn-primary">Solicită consultanță gratuită</a></div>
+      </div>
+    </section>
+
+    <!-- Proces -->
+    <section id="proces">
+      <div class="container">
+        <h2>Procesul de lucru</h2>
+        <p class="muted">Îți ofer un proces transparent, în pași clari:</p>
+        <ol class="muted">
+          <li>Înțeleg obiectivele tale financiare</li>
+          <li>Analizez eligibilitatea și profilul de risc</li>
+          <li>Compar soluțiile de pe piață</li>
+          <li>Pregătim împreună dosarele și cererile</li>
+          <li>Implementăm și monitorizăm periodic</li>
+        </ol>
+        <p class="muted"><strong>Sprijinul nostru nu se termină după semnarea contractului. Continuăm să fim aproape de tine și să adaptăm soluțiile în funcție de schimbările din viața ta financiară.</strong></p>
+      </div>
+    </section>
+
+    <!-- Consultanță OVB -->
+    <section id="consultanta">
+      <div class="container">
+        <h2>Consultanța OVB</h2>
+        <p class="muted">OVB este una dintre cele mai mari companii europene de consultanță financiară. Lucrăm cu aproape toate băncile și instituțiile financiare importante din România, pentru a-ți oferi mereu cele mai bune opțiuni de pe piață, la momentul respectiv. În plus, toate demersurile birocratice le facem noi, astfel încât tu să nu mai pierzi timp pe drumuri sau la telefoane. Ședințele de consultanță sunt gratuite și fără obligații.</p>
+      </div>
+    </section>
+
+    <!-- Testimoniale -->
+    <section id="testimoniale">
+      <div class="container">
+        <h2>Testimoniale & Povești de succes</h2>
+        <div class="slider" aria-label="Slider testimoniale">
+          <div class="slides">
+            <div class="slide card"><p>„Proces foarte simplu: analiză, comparație, dosar. Refinanțarea ne-a redus rata cu 12%.”</p><p class="muted"><strong>– Cătălin P., Cluj</strong></p></div>
+            <div class="slide card"><p>„Ne-a explicat diferențele de acoperiri și excluderi. Avem pachetul potrivit, fără costuri inutile.”</p><p class="muted"><strong>– Ioana M., Brașov</strong></p></div>
+            <div class="slide card"><p>„Contribuție lunară realistă și plan pe 15 ani. Ne simțim în control.”</p><p class="muted"><strong>– Elena & Mihai, Timișoara</strong></p></div>
+          </div>
+          <button class="slider-btn prev" aria-label="Anterior">‹</button>
+          <button class="slider-btn next" aria-label="Următor">›</button>
+          <div class="dots" role="tablist" aria-label="Indicatori slider"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Politica de confidențialitate -->
+    <section id="confidentialitate">
+      <div class="container">
+        <h2>Politica de confidențialitate</h2>
+        <p class="muted">Datele tale personale sunt importante. Acest site respectă reglementările GDPR. Informațiile colectate prin formulare (nume, email, telefon) sunt folosite exclusiv pentru a te contacta și a oferi consultanța solicitată. Nu transmitem datele tale către terți fără consimțământul tău explicit.</p>
+        <p class="muted">Ai dreptul de acces, rectificare sau ștergere a datelor personale, pe care îl poți exercita scriind la <a href="mailto:rm.finante@gmail.com">rm.finante@gmail.com</a>.</p>
+        <p class="muted">Acest site NU folosește cookie-uri de marketing sau analiză. Sunt utilizate doar cookie-uri esențiale pentru funcționarea optimă a paginii.</p>
+        <div style="margin-top:20px"><a href="Politica_de_confidentialitate_Maria.pdf" class="btn btn-primary" download>Descarcă Politica de confidențialitate (PDF)</a></div>
+      </div>
+    </section>
+
+    <!-- Programare -->
+    <section id="programare">
+      <div class="container">
+        <h2>Programează o consultanță gratuită</h2>
+        <p class="muted">Alege varianta care ți se potrivește: completezi <strong>formularul</strong> sau rezervi <strong>direct un slot</strong> în calendar.</p>
+
+        <div class="tabbar">
+          <button class="tab active" data-target="#formtab">Formular</button>
+          <button class="tab" data-target="#caltab">Calendar</button>
+        </div>
+
+        <!-- Formular -->
+        <div id="formtab" class="form-embed active">
+          <form class="card" style="margin-top:10px; display:grid; gap:12px; max-width:700px" method="POST" action="https://formsubmit.co/rm.finante@gmail.com" enctype="application/x-www-form-urlencoded">
+            <input type="hidden" name="_subject" value="Programare consultanță gratuită – Maria" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_next" value="multumim.html" />
+
+            <div style="display:grid; gap:12px; grid-template-columns:1fr 1fr">
+              <input class="btn" type="text" name="Nume" placeholder="Nume complet" required />
+              <input class="btn" type="email" name="Email" placeholder="Email" required />
+            </div>
+            <div style="display:grid; gap:12px; grid-template-columns:1fr 1fr">
+              <input class="btn" type="tel" name="Telefon" placeholder="Telefon" required />
+              <select class="btn" name="Preferință întâlnire" required>
+                <option value="" disabled selected>Preferință întâlnire</option>
+                <option>Online (Google Meet)</option>
+                <option>Telefon</option>
+                <option>Față în față (București)</option>
+              </select>
+            </div>
+            <label class="muted">Alege serviciile dorite (poți selecta mai multe):</label>
+            <div style="display:grid; gap:10px; grid-template-columns: repeat(2, minmax(0, 1fr));">
+              <label><input type="checkbox" name="Servicii" value="Asigurări" /> Asigurări</label>
+              <label><input type="checkbox" name="Servicii" value="Credite" /> Credite</label>
+              <label><input type="checkbox" name="Servicii" value="Investiții" /> Investiții</label>
+              <label><input type="checkbox" name="Servicii" value="Conturi de economisire" /> Conturi de economisire</label>
+              <label><input type="checkbox" name="Servicii" value="Consultanță generală" /> Consultanță generală</label>
+            </div>
+            <textarea class="btn" name="Mesaj" rows="4" placeholder="Spune-ne pe scurt obiectivul tău (ex: credit ipotecar, fond pentru studii, optimizare asigurări)"></textarea>
+
+            <label style="font-size:12px; color:var(--muted)"><input type="checkbox" required /> Sunt de acord cu <a href="#confidentialitate">Politica de confidențialitate</a> și cu prelucrarea datelor pentru a fi contactat(ă).</label>
+            <button class="btn btn-primary" type="submit">Trimite cererea</button>
+            <p class="muted" style="font-size:12px">Nu folosim cookie-uri de marketing și nu partajăm datele tale cu terți fără consimțământ.</p>
+          </form>
+        </div>
+
+        <!-- Calendar embed (înlocuiește linkul cu cel personal) -->
+        <div id="caltab" class="calendar-embed">
+          <div class="card" style="max-width:800px">
+            <p class="muted">Rezervă un interval disponibil direct în calendar:</p>
+            <div style="position:relative; padding-top: 56.25%;">
+              <iframe src="https://calendly.com/USERNAME/consultanta" title="Programare consultanță" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0; border-radius:12px;"></iframe>
+            </div>
+            <p class="muted" style="font-size:12px; margin-top:8px;">Înlocuiește <code>USERNAME/consultanta</code> cu linkul tău Calendly sau TidyCal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="conformitate">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px">
+      <p class="muted">© <span id="y"></span> Maria — Consultanță financiară. Informațiile de pe acest site sunt cu caracter informativ și nu constituie ofertă fermă. OVB asigură conformitatea și transparența tuturor soluțiilor prezentate. Ședințele de consultanță sunt gratuite.</p>
+      <a href="Politica_de_confidentialitate_Maria.pdf" class="btn btn-primary" download>Descarcă Politica de confidențialitate (PDF)</a>
+    </div>
+    <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  </footer>
+
+  <!-- WhatsApp floating (înlocuiește NUMARUL) -->
+  <a class="whatsapp-float" href="https://wa.me/40700000000?text=Salut%20Maria,%20aș%20dori%20o%20consultație%20financiară" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
+
+  <script>
+    // Slider testimoniale
+    (function(){
+      const slider = document.querySelector('#testimoniale .slider');
+      if(!slider) return;
+      const slides = slider.querySelector('.slides');
+      const slideEls = Array.from(slider.querySelectorAll('.slide'));
+      const prev = slider.querySelector('.prev');
+      const next = slider.querySelector('.next');
+      const dots = slider.querySelector('.dots');
+      let index = 0, t;
+      function go(i){
+        index = (i + slideEls.length) % slideEls.length;
+        slides.style.transform = `translateX(${-100*index}%)`;
+        Array.from(dots.children).forEach((d,di)=>d.classList.toggle('active', di===index));
+        reset();
+      }
+      function reset(){ clearInterval(t); t = setInterval(()=>go(index+1), 5000); }
+      slideEls.forEach((_,i)=>{
+        const b = document.createElement('button');
+        b.setAttribute('aria-label', 'Slide ' + (i+1));
+        b.addEventListener('click', ()=>go(i));
+        dots.appendChild(b);
+      });
+      prev.addEventListener('click', ()=>go(index-1));
+      next.addEventListener('click', ()=>go(index+1));
+      go(0);
+    })();
+
+    // Tabs Programare (Formular / Calendar)
+    document.querySelectorAll('.tabbar .tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tabbar .tab').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.form-embed, .calendar-embed').forEach(el=>el.classList.remove('active'));
+        const target = document.querySelector(btn.dataset.target);
+        if (target) target.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
